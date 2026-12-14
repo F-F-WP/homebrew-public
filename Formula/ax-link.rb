@@ -1,25 +1,25 @@
 class AxLink < Formula
   desc "Connect AX Link models to supported AI provider runtimes"
   homepage "https://github.com/F-F-WP/homebrew-public"
-  version "1.5.1"
+  version "1.5.2"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/F-F-WP/homebrew-public/releases/download/ax-link-v1.5.1/ax-link_1.5.1_darwin_arm64.tar.gz"
-      sha256 "c59f5336b45b7d101a00e9e354d26ff598f4ec96758c199720ed847a35993abe"
+      url "https://github.com/F-F-WP/homebrew-public/releases/download/ax-link-v1.5.2/ax-link_1.5.2_darwin_arm64.tar.gz"
+      sha256 "434b18f266c9bfce15b88f07e63eab26c932310a03a60afd5b35ed2089ea89a1"
     else
-      url "https://github.com/F-F-WP/homebrew-public/releases/download/ax-link-v1.5.1/ax-link_1.5.1_darwin_amd64.tar.gz"
-      sha256 "0d76a9717e8067cebb0ac2ebde745874fe4caecc0db78ba2acaddf917770c3c7"
+      url "https://github.com/F-F-WP/homebrew-public/releases/download/ax-link-v1.5.2/ax-link_1.5.2_darwin_amd64.tar.gz"
+      sha256 "f3bf2b1d981ecfbbcca32be8333069e0ac6faba3c50a1b8e8bbdcb263ced9b00"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/F-F-WP/homebrew-public/releases/download/ax-link-v1.5.1/ax-link_1.5.1_linux_arm64.tar.gz"
-      sha256 "8a810e279af01c505413b4dc593921dea91f4c61bed855e543d88fcaedf9637a"
+      url "https://github.com/F-F-WP/homebrew-public/releases/download/ax-link-v1.5.2/ax-link_1.5.2_linux_arm64.tar.gz"
+      sha256 "40f1bfd60ea3f89ec8c18617f169e9b80acacd080b1eb02edd5d9e22cd9452a3"
     else
-      url "https://github.com/F-F-WP/homebrew-public/releases/download/ax-link-v1.5.1/ax-link_1.5.1_linux_amd64.tar.gz"
-      sha256 "627edb04873427cd6b3be17279c4813c4f11f76d3db9398931e297efec466186"
+      url "https://github.com/F-F-WP/homebrew-public/releases/download/ax-link-v1.5.2/ax-link_1.5.2_linux_amd64.tar.gz"
+      sha256 "f2d1865b9c34fd31c62539511c4d8700c85fa7aaae0877097f45d210335d2064"
     end
   end
 
