@@ -36,7 +36,7 @@ Windows에는 Homebrew가 없으므로 PowerShell에서 Release의 zip을 받아
 ```powershell
 & {
   $ErrorActionPreference = "Stop"
-  $version = "1.5.1"
+  $version = "1.5.2"
   $ProgressPreference = "SilentlyContinue"
   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
   $arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "amd64" }
