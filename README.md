@@ -128,7 +128,7 @@ AX Link CLI `1.5.0`부터 OpenCode 2.x와 OMP 18.x를 지원합니다. 지금 Op
 
 ## ProxyHub CLI
 
-ProxyHub CLI는 브라우저 SSO 로그인, 프록시 키 조회, 권한 요청·승인 및 1회 키 수령을 지원합니다.
+ProxyHub CLI는 브라우저 SSO 로그인, 프록시 키 조회·권한 요청·승인·1회 수령, 로컬 도구 자동 연결(`setup`/`doctor`/`uninstall`)과 래퍼 실행(`exec`/`env`)을 지원합니다.
 
 ```bash
 brew install F-F-WP/public/proxy-hub
@@ -152,7 +152,7 @@ PowerShell에서 Release의 zip을 내려받아 SHA-256 검증 후 `%LOCALAPPDAT
 ```powershell
 & {
   $ErrorActionPreference = "Stop"
-  $version = "0.1.0"
+  $version = "0.2.0"
   $ProgressPreference = "SilentlyContinue"
   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
   $arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "amd64" }

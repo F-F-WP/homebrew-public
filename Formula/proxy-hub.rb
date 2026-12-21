@@ -1,25 +1,25 @@
 class ProxyHub < Formula
   desc "Manage Zero-Trust SaaS API proxy SSO sessions and access keys"
   homepage "https://github.com/F-F-WP/homebrew-public"
-  version "0.1.0"
+  version "0.2.0"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/F-F-WP/homebrew-public/releases/download/proxy-hub-v0.1.0/proxy-hub_0.1.0_darwin_arm64.tar.gz"
-      sha256 "3a0bbd7c61ed996f0bd4deb2d3f5e4d876064adddfceec49a75f99496ad40032"
+      url "https://github.com/F-F-WP/homebrew-public/releases/download/proxy-hub-v0.2.0/proxy-hub_0.2.0_darwin_arm64.tar.gz"
+      sha256 "012fb2d72af6fca5c2de27a3ff2bef95f5fdeb2a14826b9258d0f37162f0e6e9"
     else
-      url "https://github.com/F-F-WP/homebrew-public/releases/download/proxy-hub-v0.1.0/proxy-hub_0.1.0_darwin_amd64.tar.gz"
-      sha256 "7fb7f03d70f90e0cf2fb037f4379a628e933b58d1cb5a16c1edd0eda5884ba06"
+      url "https://github.com/F-F-WP/homebrew-public/releases/download/proxy-hub-v0.2.0/proxy-hub_0.2.0_darwin_amd64.tar.gz"
+      sha256 "b655401990b3a98e3fa2501995832068563fdccd0d4f4630b058fe98bf16a310"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/F-F-WP/homebrew-public/releases/download/proxy-hub-v0.1.0/proxy-hub_0.1.0_linux_arm64.tar.gz"
-      sha256 "32ceec089aee29dca06673b9727b44a6de80e98a5d7d9962ed615df83ef25b92"
+      url "https://github.com/F-F-WP/homebrew-public/releases/download/proxy-hub-v0.2.0/proxy-hub_0.2.0_linux_arm64.tar.gz"
+      sha256 "aa806c5193b1b991ecc1b815114516e0f67e30be48904e880de34abe4d0ce4ec"
     else
-      url "https://github.com/F-F-WP/homebrew-public/releases/download/proxy-hub-v0.1.0/proxy-hub_0.1.0_linux_amd64.tar.gz"
-      sha256 "f1a15e981d4908cb84305680979a9b353794706835b986bcbdbafb8752c60d20"
+      url "https://github.com/F-F-WP/homebrew-public/releases/download/proxy-hub-v0.2.0/proxy-hub_0.2.0_linux_amd64.tar.gz"
+      sha256 "ebbfca901566ca22f55f077128c6b7d9e27597381b11091d556ecda41f674d74"
     end
   end
 
@@ -29,6 +29,6 @@ class ProxyHub < Formula
 
   test do
     assert_match "proxy-hub #{version}", shell_output("#{bin}/proxy-hub version")
-    assert_match "proxy-hub key request", shell_output("#{bin}/proxy-hub help")
+    assert_match "proxy-hub setup", shell_output("#{bin}/proxy-hub help")
   end
 end
