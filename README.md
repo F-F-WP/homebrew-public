@@ -126,6 +126,64 @@ AX Link CLI `1.5.0`부터 OpenCode 2.x와 OMP 18.x를 지원합니다. 지금 Op
 `ax-link setup`은 provider 연결 설정까지만 담당합니다. Paseo, Orca, OpenCode, OMP 및 이를 사용하는 다른 제품의
 설치·실행·권한 관리·데이터 처리는 각 제품과 사용자의 책임입니다.
 
+## ProxyHub CLI
+
+ProxyHub CLI는 브라우저 SSO 로그인, 프록시 키 조회, 권한 요청·승인 및 1회 키 수령을 지원합니다.
+
+```bash
+brew install F-F-WP/public/proxy-hub
+proxy-hub version
+```
+
+GitHub 로그인이나 `HOMEBREW_GITHUB_API_TOKEN`은 필요하지 않습니다.
+
+업데이트:
+
+```bash
+brew update
+brew upgrade F-F-WP/public/proxy-hub
+```
+
+### Windows (ProxyHub CLI)
+
+PowerShell에서 Release의 zip을 내려받아 SHA-256 검증 후 `%LOCALAPPDATA%\Programs\proxy-hub`에 설치하고 사용자
+`Path`에 등록합니다. 관리자 권한은 필요하지 않습니다.
+
+```powershell
+& {
+  $ErrorActionPreference = "Stop"
+  $version = "0.1.0"
+  $ProgressPreference = "SilentlyContinue"
+  [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+  $arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "amd64" }
+  $base = "https://github.com/F-F-WP/homebrew-public/releases/download/proxy-hub-v$version"
+  $work = Join-Path $env:TEMP "proxy-hub-$version"
+  New-Item -ItemType Directory -Force -Path $work | Out-Null
+  Invoke-WebRequest -UseBasicParsing "$base/checksums.txt" -OutFile "$work\checksums.txt"
+  $checksums = Get-Content "$work\checksums.txt"
+  $name = "proxy-hub_${version}_windows_$arch.zip", "proxy-hub_${version}_windows_amd64.zip" |
+    Where-Object { $n = $_; $checksums | Where-Object { ($_ -split "\s+")[-1] -eq $n } } | Select-Object -First 1
+  if (-not $name) { throw "checksums.txt에서 Windows archive를 찾을 수 없습니다" }
+  $expected = (($checksums | Where-Object { ($_ -split "\s+")[-1] -eq $name }) -split "\s+")[0]
+  Invoke-WebRequest -UseBasicParsing "$base/$name" -OutFile "$work\$name"
+  $actual = (Get-FileHash -Algorithm SHA256 "$work\$name").Hash
+  if ($actual -ne $expected) { throw "SHA-256 검증 실패: $name" }
+  $installDir = Join-Path $env:LOCALAPPDATA "Programs\proxy-hub"
+  Expand-Archive -Force -Path "$work\$name" -DestinationPath $installDir
+  Unblock-File "$installDir\proxy-hub.exe"
+  $envKey = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey("Environment", $true)
+  $userPath = $envKey.GetValue("Path", "", [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
+  if (($userPath -split ";") -notcontains $installDir) {
+    $envKey.SetValue("Path", ((@($userPath, $installDir) | Where-Object { $_ }) -join ";"), [Microsoft.Win32.RegistryValueKind]::ExpandString)
+    [Environment]::SetEnvironmentVariable("PROXY_HUB_PATH_REFRESH", "1", "User")
+    [Environment]::SetEnvironmentVariable("PROXY_HUB_PATH_REFRESH", $null, "User")
+  }
+  $envKey.Close()
+  $env:Path = "$installDir;$env:Path"
+  proxy-hub version
+}
+```
+
 ## 무결성 확인
 
 Release에는 플랫폼별 archive와 `checksums.txt`가 함께 제공됩니다. Homebrew Formula도 아키텍처별 SHA-256을
@@ -133,6 +191,7 @@ Release에는 플랫폼별 archive와 `checksums.txt`가 함께 제공됩니다.
 
 ```bash
 brew test F-F-WP/public/ax-link
+brew test F-F-WP/public/proxy-hub
 ```
 
 ## 지원 범위
